@@ -1,4 +1,4 @@
-const CACHE = 'timetracker-offline-v7';
+const CACHE = 'timetracker-offline-v8';
 const MIGRATION_CACHE = 'timetracker-migration-v1';
 const SNAPSHOT_URL = './__migration_snapshot__.json';
 const APP_SHELL = [
@@ -6,6 +6,7 @@ const APP_SHELL = [
   './index.html',
   './manifest.json',
   './icons/icon-32.png',
+  './icons/icon-180.png',
   './icons/icon-192.png',
   './icons/icon-512.png'
 ];
