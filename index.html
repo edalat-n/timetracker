@@ -11,7 +11,7 @@
 <meta name="apple-mobile-web-app-capable" content="yes"/>
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent"/>
 <meta name="apple-mobile-web-app-title" content="ثبت زمان"/>
-<link rel="manifest" href="manifest.json"/>
+<link rel="manifest" href="./manifest.json"/>
 <link rel="apple-touch-icon" sizes="180x180" href="icons/icon-180.png"/>
 <link rel="icon" type="image/png" sizes="32x32" href="icons/icon-32.png"/>
 <style>
@@ -148,6 +148,9 @@ html[data-theme="light"] .footer-name{color:#3D2510}
 @keyframes slideUp{from{transform:translateY(100%)}to{transform:translateY(0)}}
 
 .cell.copy-source{outline:3px solid #F59E0B;outline-offset:-3px;box-shadow:inset 0 0 0 1px #FFF}
+.copy-banner{display:flex;align-items:center;gap:8px;background:#FFF3D6;border:1.5px solid #F59E0B;border-radius:10px;padding:8px 10px;margin-bottom:8px;color:#7C4A00;font-size:11px;font-weight:700}
+.copy-banner span{flex:1}
+.copy-cancel{border:none;border-radius:8px;background:#DC2626;color:#fff;padding:7px 11px;font-size:11px;font-weight:700;cursor:pointer}
 @media (prefers-color-scheme: dark){
   body{background:#17120E;color:#F4E9DA}
   .page{color:#F4E9DA}.hdr{border-color:#5E4A37}.hdr-title,.sum-title,.chart-title{color:#F4E9DA}.hdr-sub,.prog-lbl,.pct,.cat-filter-lbl{color:#BFAE9A}
@@ -265,8 +268,16 @@ const st={
 };
 
 // ── PWA ───────────────────────────────────────────────────────────────────
-if('serviceWorker'in navigator){
-  navigator.serviceWorker.register('./sw.js',{scope:'./'}).catch(()=>{});
+if ('serviceWorker' in navigator) {
+  window.addEventListener('load', async () => {
+    try {
+      const reg = await navigator.serviceWorker.register('./sw.js', { scope: './', updateViaCache: 'none' });
+      await reg.update();
+      if (reg.waiting) reg.waiting.postMessage({ type: 'SKIP_WAITING' });
+    } catch (err) {
+      console.warn('Service Worker registration failed', err);
+    }
+  });
 }
 
 // ── state ─────────────────────────────────────────────────────────────────
@@ -892,6 +903,7 @@ function render(){
     <div class="legend">
       ${CATS.map(c=>`<div class="legend-item"><div class="legend-dot" style="background:${c.color}"></div><span class="legend-lbl" style="color:${c.color}">${c.label}</span></div>`).join('')}
     </div>
+    ${s.copyMode?`<div class="copy-banner"><span>📋 حالت کپی فعال است؛ خانه‌های مقصد را لمس کنید.</span><button class="copy-cancel" id="btn-copy-cancel">لغو کپی</button></div>`:''}
     <div class="grid-wrap">
       <div class="grid-head">
         <div>ساعت</div>${QLAB.map(q=>`<div>:${q}</div>`).join('')}
@@ -984,10 +996,11 @@ function render(){
         ${CATS.map(c=>{const on=s.modalCat===c.id;return`<button class="cat-btn" data-mc="${c.id}" style="border-color:${c.color};background:${on?c.color:'transparent'};color:${on?'#FFF':c.color}">${c.label}</button>`;}).join('')}
       </div>
       <input class="modal-input" id="mtxt" type="text" placeholder="یادداشت (اختیاری)..." value="${s.modalText}" autocomplete="off"/>
-      <div class="modal-btns">
+      <div class="modal-btns" style="flex-wrap:wrap">
         <button class="mbtn-ok" id="m-ok">✓ ثبت</button>
         <button class="mbtn-clear" id="m-clr">🗑</button>
         <button class="mbtn-cancel" id="m-can">✕</button>
+        <button class="mbtn-ok" id="m-copy" style="flex-basis:100%;background:#7C3AED">📋 کپی این خانه</button>
       </div>
     </div>
   </div>`:'';
@@ -1095,59 +1108,21 @@ function render(){
     document.getElementById('btn-reset')?.addEventListener('click',()=>setState({confirm:true}));
     document.getElementById('btn-cat-mgr')?.addEventListener('click',()=>setState({catMgr:true}));
     document.getElementById('backup-file')?.addEventListener('change',e=>{importBackupFile(e.target.files?.[0]);e.target.value='';});
+    document.getElementById('btn-copy-cancel')?.addEventListener('click',()=>{
+      setState({copyMode:false,copyCat:null,copyText:'',copySource:null});
+      showToast('لغو کپی');
+    });
     document.querySelectorAll('.cell').forEach(el=>{
-      let pressStartX=0,pressStartY=0,pressPointerId=null;
-      const cancelPress=()=>{
-        if(_pressTimer){clearTimeout(_pressTimer);_pressTimer=null;}
-        pressPointerId=null;
-      };
-      const toggleCopy=(h,q)=>{
-        _longPressTriggered=true;
-        _suppressClickUntil=Date.now()+250;
-        if(navigator.vibrate)navigator.vibrate(35);
-        if(state.copyMode){
-          setState({copyMode:false,copyCat:null,copyText:'',copySource:null});
-          showToast('لغو کپی');
-          return;
-        }
-        const cell=state.grid[h][q];
-        if(!cell || (cell.catId===null && !cell.text))return;
-        setState({copyMode:true,copyCat:cell.catId,copyText:cell.text||'',copySource:{h,q}});
-        showToast('کپی');
-      };
-      const startPress=e=>{
-        if(e.pointerType==='mouse' && e.button!==0)return;
-        cancelPress();
-        _longPressTriggered=false;
-        pressStartX=e.clientX;
-        pressStartY=e.clientY;
-        pressPointerId=e.pointerId;
-        const h=+el.dataset.h,q=+el.dataset.q;
-        _pressTimer=setTimeout(()=>{
-          _pressTimer=null;
-          try{el.setPointerCapture?.(e.pointerId);}catch{}
-          toggleCopy(h,q);
-        },2000);
-      };
-      const movePress=e=>{
-        if(pressPointerId!==e.pointerId||!_pressTimer)return;
-        const dx=e.clientX-pressStartX,dy=e.clientY-pressStartY;
-        if(Math.hypot(dx,dy)>24)cancelPress();
-      };
-      el.addEventListener('pointerdown',startPress,{passive:true});
-      el.addEventListener('pointermove',movePress,{passive:true});
-      el.addEventListener('pointerup',cancelPress,{passive:true});
-      el.addEventListener('pointercancel',cancelPress,{passive:true});
       el.addEventListener('contextmenu',e=>e.preventDefault(),{passive:false});
       el.addEventListener('selectstart',e=>e.preventDefault());
       el.addEventListener('dragstart',e=>e.preventDefault());
       el.addEventListener('click',e=>{
-        if(Date.now()<_suppressClickUntil){
-          e.preventDefault();
+        const h=+el.dataset.h,q=+el.dataset.q;
+        if(state.copyMode){
+          setCell(h,q,state.copyCat,state.copyText);
+          showToast('✓ جای‌گذاری شد');
           return;
         }
-        const h=+el.dataset.h,q=+el.dataset.q;
-        if(state.copyMode){setCell(h,q,state.copyCat,state.copyText);return;}
         const cell=state.grid[h][q];
         const gb=document.querySelector('.grid-body');
         if(gb)_savedScroll=gb.scrollTop;
@@ -1189,6 +1164,17 @@ function render(){
   });
   const mtxt=document.getElementById('mtxt');
   if(mtxt)mtxt.addEventListener('input',e=>{state.modalText=e.target.value;});
+  document.getElementById('m-copy')?.addEventListener('click',()=>{
+    if(!s.modal)return;
+    const catId=state.modalCat;
+    const text=state.modalText||'';
+    if(catId===null && !text){showToast('ابتدا حوزه یا متن را ثبت کنید');return;}
+    setState({
+      modal:null,modalCat:null,modalText:'',
+      copyMode:true,copyCat:catId,copyText:text,copySource:{h:s.modal.h,q:s.modal.q}
+    });
+    showToast('کپی فعال شد');
+  });
   document.getElementById('m-ok')?.addEventListener('click',()=>{
     if(!s.modal)return;
     setCell(s.modal.h,s.modal.q,state.modalCat,state.modalText||'');
