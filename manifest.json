@@ -1,21 +1,18 @@
 {
-  "id": "./",
+  "id": "/timetracker/",
   "name": "ثبت زمان — گروه بوشهر",
   "short_name": "ثبت زمان",
-  "description": "برنامه ثبت و تحلیل زمان روزانه",
+  "description": "تایم‌شیت روزانه و آمار حوزه‌های زمانی",
   "lang": "fa",
   "dir": "rtl",
   "start_url": "./",
   "scope": "./",
   "display": "standalone",
   "display_override": ["standalone", "minimal-ui"],
-  "orientation": "portrait-primary",
   "background_color": "#F5EFE6",
   "theme_color": "#3D2510",
   "icons": [
-    {"src":"icons/icon-192.png","sizes":"192x192","type":"image/png","purpose":"any"},
-    {"src":"icons/icon-512.png","sizes":"512x512","type":"image/png","purpose":"any"},
-    {"src":"icons/icon-192-maskable.png","sizes":"192x192","type":"image/png","purpose":"maskable"},
-    {"src":"icons/icon-512-maskable.png","sizes":"512x512","type":"image/png","purpose":"maskable"}
+    {"src":"icons/icon-192.png","sizes":"192x192","type":"image/png","purpose":"any maskable"},
+    {"src":"icons/icon-512.png","sizes":"512x512","type":"image/png","purpose":"any maskable"}
   ]
 }

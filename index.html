@@ -7,17 +7,17 @@
 <meta name="theme-color" content="#F5EFE6" media="(prefers-color-scheme: light)"/>
 <meta name="theme-color" content="#17120E" media="(prefers-color-scheme: dark)"/>
 <meta name="color-scheme" content="light dark"/>
+<meta name="theme-color" content="#3D2510"/>
 <meta name="apple-mobile-web-app-capable" content="yes"/>
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent"/>
 <meta name="apple-mobile-web-app-title" content="ثبت زمان"/>
-<link href="https://fonts.googleapis.com/css2?family=Vazirmatn:wght@400;600;700&display=swap" rel="stylesheet"/>
 <link rel="manifest" href="manifest.json"/>
 <link rel="apple-touch-icon" href="icons/icon-192.png"/>
 <link rel="icon" type="image/png" sizes="32x32" href="icons/icon-32.png"/>
 <style>
 *,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
 html{-webkit-text-size-adjust:100%}
-body{background:#F5EFE6;font-family:'Vazirmatn',Tahoma,sans-serif;padding-top:env(safe-area-inset-top);padding-bottom:env(safe-area-inset-bottom);min-height:100vh}
+body{background:#F5EFE6;font-family:Tahoma,'Segoe UI',Arial,sans-serif;padding-top:env(safe-area-inset-top);padding-bottom:env(safe-area-inset-bottom);min-height:100vh}
 button,input{font-family:inherit;-webkit-tap-highlight-color:transparent;touch-action:manipulation}
 input{font-size:16px!important}
 .page{max-width:480px;margin:0 auto;padding:14px 14px 80px}
@@ -43,8 +43,8 @@ input{font-size:16px!important}
 .grid-row:nth-child(odd){background:#FAF6F0}
 .grid-row:nth-child(even){background:#F2EBE0}
 .hlbl{padding:4px 2px;font-size:10px;text-align:center;color:#7A5A3A;font-weight:600;display:flex;align-items:center;justify-content:center;border-left:1px solid #DDD0C0;background:#EEE5D8;overflow:hidden;white-space:nowrap}
-.cell{padding:2px 3px;min-height:36px;cursor:pointer;display:flex;align-items:center;border-left:1px solid #DDD0C0;overflow:hidden;min-width:0}
-.cell-txt{font-size:10px;overflow:hidden;white-space:nowrap;text-overflow:ellipsis;width:100%;max-width:100%;display:block}
+.cell{padding:2px 3px;min-height:36px;cursor:pointer;display:flex;align-items:center;border-left:1px solid #DDD0C0;overflow:hidden;min-width:0;user-select:none;-webkit-user-select:none;-webkit-touch-callout:none;touch-action:pan-y}
+.cell-txt{font-size:10px;overflow:hidden;white-space:nowrap;text-overflow:ellipsis;width:100%;max-width:100%;display:block;user-select:none;-webkit-user-select:none;-webkit-touch-callout:none;pointer-events:none}
 .prog-lbl{font-size:11px;color:#7A5A3A;text-align:center;margin-bottom:4px}
 .prog-bar{height:6px;background:#DDD0C0;border-radius:3px;overflow:hidden;margin-bottom:10px}
 .prog-fill{height:100%;background:#3D2510;border-radius:3px;transition:width .3s}
@@ -93,11 +93,57 @@ input{font-size:16px!important}
 .no-data{text-align:center;padding:30px 0;font-size:13px;color:#9A7A5A;line-height:2}
 .leg-row{display:flex;align-items:center;gap:8px;margin-bottom:6px}
 .offline-badge{position:fixed;top:10px;right:10px;background:#DC2626;color:#FFF;font-size:11px;font-weight:700;padding:4px 10px;border-radius:12px;z-index:9998}
-.footer{text-align:center;font-size:11px;font-weight:700;color:#7C3AED;padding-bottom:8px}
+.footer{text-align:center;font-size:12px;font-weight:500;color:#7A5A3A;padding:8px 0 10px;white-space:nowrap}
+.footer-name{font-size:18px;font-weight:800;color:#3D2510;margin-right:4px}
 .catmgr-item{display:flex;align-items:center;gap:8px;padding:8px 10px;border-radius:8px;margin-bottom:5px}
 .color-prev{flex:1;height:36px;border-radius:8px;display:flex;align-items:center;justify-content:center;font-size:11px;font-weight:700;color:#FFF;text-shadow:0 1px 3px rgba(0,0,0,.4)}
 .catmgr-add-box{background:#F0EBE3;border-radius:10px;padding:12px;margin-bottom:10px}
 .color-row{display:flex;align-items:center;gap:10px;margin-bottom:8px}
+
+.theme-switch-wrap{display:flex;justify-content:flex-start;align-items:center;margin-bottom:8px}
+.theme-switch{display:flex;align-items:center;background:#E8DFD0;border:1.5px solid #C4A882;border-radius:22px;padding:3px;gap:2px;box-shadow:0 1px 4px rgba(80,40,0,.08)}
+.theme-opt{border:none;background:transparent;color:#7A5A3A;border-radius:18px;padding:6px 10px;font-size:11px;font-weight:700;cursor:pointer;min-height:32px;transition:background .2s,color .2s,transform .2s}
+.theme-opt.on{background:#3D2510;color:#FAF0E0;box-shadow:0 2px 6px rgba(0,0,0,.16)}
+html[data-theme="dark"]{color-scheme:dark}
+html[data-theme="dark"] body{background:#0F0F10;color:#F4E9DA}
+html[data-theme="dark"] .page{color:#F4E9DA}
+html[data-theme="dark"] .hdr{border-color:#4A4A4E}
+html[data-theme="dark"] .hdr-title,html[data-theme="dark"] .sum-title,html[data-theme="dark"] .chart-title{color:#FFF}
+html[data-theme="dark"] .hdr-sub,html[data-theme="dark"] .prog-lbl,html[data-theme="dark"] .pct,html[data-theme="dark"] .cat-filter-lbl{color:#BDBDC3}
+html[data-theme="dark"] .grid-wrap,html[data-theme="dark"] .sum-box,html[data-theme="dark"] .cat-filter,html[data-theme="dark"] .chart-box{border-color:#4A4A4E;box-shadow:none}
+html[data-theme="dark"] .grid-row:nth-child(odd){background:#1C1C1F}
+html[data-theme="dark"] .grid-row:nth-child(even){background:#151517}
+html[data-theme="dark"] .hlbl{background:#27272A;color:#E5E5E7;border-color:#444448}
+html[data-theme="dark"] .cell{border-color:#444448}
+html[data-theme="dark"] .sum-box,html[data-theme="dark"] .cat-filter,html[data-theme="dark"] .chart-box,html[data-theme="dark"] .modal,html[data-theme="dark"] .conf-box{background:#1C1C1F}
+html[data-theme="dark"] .sum-lbl,html[data-theme="dark"] .leg-row span{color:#F4E9DA!important}
+html[data-theme="dark"] .bar-track,html[data-theme="dark"] .prog-bar{background:#424247}
+html[data-theme="dark"] .modal-input{background:#101012;color:#FFF;border-color:#55555B}
+html[data-theme="dark"] .modal-input::placeholder{color:#99999F}
+html[data-theme="dark"] .catmgr-add-box{background:#27272A}
+html[data-theme="dark"] .mbtn-cancel,html[data-theme="dark"] .conf-no{background:#303034;color:#E1E1E4;border-color:#55555B}
+html[data-theme="dark"] .period-btn{border-color:#55555B;color:#E1E1E4}
+html[data-theme="dark"] .period-btn.on{background:#FFF;color:#171719;border-color:#FFF}
+html[data-theme="dark"] .grid-head,html[data-theme="dark"] .bnav{background:#09090A}
+html[data-theme="dark"] .bnav{border-color:#333337}
+html[data-theme="dark"] .theme-switch{background:#27272A;border-color:#55555B}
+html[data-theme="dark"] .theme-opt{color:#D0D0D4}
+html[data-theme="dark"] .theme-opt.on{background:#F5F5F6;color:#111113}
+html[data-theme="dark"] .footer{color:#BDBDC3}
+html[data-theme="dark"] .footer-name{color:#FFF}
+html[data-theme="light"]{color-scheme:light}
+html[data-theme="light"] body{background:#F5EFE6;color:#2A1A08}
+html[data-theme="light"] .page{color:#2A1A08}
+html[data-theme="light"] .hdr{border-color:#D4B896}
+html[data-theme="light"] .hdr-title,html[data-theme="light"] .sum-title,html[data-theme="light"] .chart-title{color:#2A1A08}
+html[data-theme="light"] .hdr-sub,html[data-theme="light"] .prog-lbl,html[data-theme="light"] .pct,html[data-theme="light"] .cat-filter-lbl{color:#9A7A5A}
+html[data-theme="light"] .grid-row:nth-child(odd){background:#FAF6F0}
+html[data-theme="light"] .grid-row:nth-child(even){background:#F2EBE0}
+html[data-theme="light"] .hlbl{background:#EEE5D8;color:#7A5A3A;border-color:#DDD0C0}
+html[data-theme="light"] .sum-box,html[data-theme="light"] .cat-filter,html[data-theme="light"] .chart-box,html[data-theme="light"] .modal,html[data-theme="light"] .conf-box{background:#FFF9F2}
+html[data-theme="light"] .sum-lbl{color:#3D2510}
+html[data-theme="light"] .grid-head,html[data-theme="light"] .bnav{background:#3D2510}
+html[data-theme="light"] .footer-name{color:#3D2510}
 @keyframes slideDown{from{transform:translate(-50%,-20px);opacity:0}to{transform:translate(-50%,0);opacity:1}}
 @keyframes slideUp{from{transform:translateY(100%)}to{transform:translateY(0)}}
 
@@ -143,7 +189,7 @@ function loadCats(){
     return merged;
   }catch{return DEFAULT_CATS.map(c=>({...c}));}
 }
-function saveCats(c){try{localStorage.setItem('cats',JSON.stringify(c));}catch{}}
+function saveCats(c){try{localStorage.setItem('cats',JSON.stringify(c));}catch{} mirrorToIDB('cats',c);scheduleMigrationSnapshot();}
 let CATS=loadCats();
 
 // ── ابزارها ───────────────────────────────────────────────────────────────
@@ -155,7 +201,7 @@ const emptyGrid=()=>Array(24).fill(0).map(()=>Array(4).fill(0).map(()=>({catId:n
 const QLAB=["۰۰","۱۵","۳۰","۴۵"];
 
 // ── تقویم شمسی شاهنشاهی ──────────────────────────────────────────────────
-const SM=["فروردین","اردیبهشت","خرداد","تیر","مرداد","شهریور","مهر","آبان","آذر","دی","بهمن","اسفند"];
+const SM=["فروردین","اردیبهشت","خرداد","تیر","اَمرداد","شهریور","مهر","آبان","آذر","دی","بهمن","اسفند"];
 function gregToShamsi(gy,gm,gd){
   const g_y=gy-1600,g_m=gm-1,g_d=gd-1;
   let g_dn=365*g_y+Math.floor((g_y+3)/4)-Math.floor((g_y+99)/100)+Math.floor((g_y+399)/400);
@@ -186,10 +232,36 @@ function dateStrToShamsiShort(ds){
 function prevDay(ds){const d=new Date(ds);d.setDate(d.getDate()-1);return`${d.getFullYear()}-${pad(d.getMonth()+1)}-${pad(d.getDate())}`;}
 function nextDay(ds){const d=new Date(ds);d.setDate(d.getDate()+1);return`${d.getFullYear()}-${pad(d.getMonth()+1)}-${pad(d.getDate())}`;}
 
-// ── storage ───────────────────────────────────────────────────────────────
+// ── storage مقاوم برای مرورگر و PWA ──────────────────────────────────────
+const DB_NAME='timetracker-db',DB_STORE='records',DB_VERSION=1;
+let _dbPromise=null;
+function openDB(){
+  if(!('indexedDB'in window))return Promise.resolve(null);
+  if(_dbPromise)return _dbPromise;
+  _dbPromise=new Promise(resolve=>{
+    const req=indexedDB.open(DB_NAME,DB_VERSION);
+    req.onupgradeneeded=()=>{const db=req.result;if(!db.objectStoreNames.contains(DB_STORE))db.createObjectStore(DB_STORE);};
+    req.onsuccess=()=>resolve(req.result);
+    req.onerror=()=>resolve(null);
+  });
+  return _dbPromise;
+}
+async function idbSet(key,value){
+  const db=await openDB();if(!db)return false;
+  return new Promise(resolve=>{try{const tx=db.transaction(DB_STORE,'readwrite');tx.objectStore(DB_STORE).put(value,key);tx.oncomplete=()=>resolve(true);tx.onerror=()=>resolve(false);}catch{resolve(false);}});
+}
+async function idbGet(key){
+  const db=await openDB();if(!db)return null;
+  return new Promise(resolve=>{try{const req=db.transaction(DB_STORE,'readonly').objectStore(DB_STORE).get(key);req.onsuccess=()=>resolve(req.result??null);req.onerror=()=>resolve(null);}catch{resolve(null);}});
+}
+async function idbGetAll(){
+  const db=await openDB();if(!db)return{};
+  return new Promise(resolve=>{const out={};try{const tx=db.transaction(DB_STORE,'readonly');const store=tx.objectStore(DB_STORE);const req=store.openCursor();req.onsuccess=e=>{const cur=e.target.result;if(cur){out[cur.key]=cur.value;cur.continue();}else resolve(out);};req.onerror=()=>resolve(out);}catch{resolve(out);}});
+}
+function mirrorToIDB(key,value){idbSet(key,value).catch(()=>{});}
 const st={
   get:k=>{try{const v=localStorage.getItem(k);return v?JSON.parse(v):null}catch{return null}},
-  set:(k,v)=>{try{localStorage.setItem(k,JSON.stringify(v));return true}catch{return false}}
+  set:(k,v)=>{try{localStorage.setItem(k,JSON.stringify(v));mirrorToIDB(k,v);scheduleMigrationSnapshot();return true}catch{mirrorToIDB(k,v);scheduleMigrationSnapshot();return false}}
 };
 
 // ── PWA ───────────────────────────────────────────────────────────────────
@@ -199,17 +271,27 @@ if('serviceWorker'in navigator){
 
 // ── state ─────────────────────────────────────────────────────────────────
 let state={
+  theme:(()=>{try{return localStorage.getItem('ui:theme')||((window.matchMedia&&window.matchMedia('(prefers-color-scheme: dark)').matches)?'dark':'light')}catch{return'light'}})(),
   tab:'sheet',dateStr:today(),grid:emptyGrid(),
   modal:null,modalCat:null,modalText:'',
   copyMode:false,copyCat:null,copyText:'',copySource:null,
   confirm:false,toast:'',toastTimer:null,
   autoSaveTimer:null,autoSaved:false,
   offline:!navigator.onLine,
-  installPrompt:null,showInstall:false,
+  installPrompt:null,showInstall:false,installHelp:'',
   isStandalone:window.navigator.standalone===true||window.matchMedia('(display-mode: standalone)').matches,
   period:'week',selCats:loadCats().map(c=>c.id),
   catMgr:false,newCatName:'',newCatColor:'#E11D48',
 };
+
+function applyTheme(theme){
+  const t=theme==='dark'?'dark':'light';
+  document.documentElement.setAttribute('data-theme',t);
+  try{localStorage.setItem('ui:theme',t);}catch{}
+  const meta=document.querySelector('meta[name="theme-color"]:not([media])');
+  if(meta)meta.setAttribute('content',t==='dark'?'#09090A':'#3D2510');
+}
+applyTheme(state.theme);
 
 // ── حفظ scroll ────────────────────────────────────────────────────────────
 let _savedScroll=0;
@@ -400,9 +482,10 @@ async function shareData(){
       ctx.fillStyle='#2A1A08';ctx.font='bold 14px Tahoma';ctx.textAlign='right';ctx.fillText(r.label,W-PAD-16,y+13);
       ctx.fillStyle=r.color;ctx.font='bold 13px Tahoma';ctx.textAlign='left';ctx.fillText(r.timeStr,PAD+22,y+13);
       const barY=y+20;
-      ctx.fillStyle='#E8DFD0';if(ctx.roundRect)ctx.roundRect(PAD+22,barY,BAR_W,BAR_H,5);else ctx.rect(PAD+22,barY,BAR_W,BAR_H);ctx.fill();
-      const fw=Math.max(BAR_W*(r.pct/100),6);
-      ctx.fillStyle=r.color;if(ctx.roundRect)ctx.roundRect(PAD+22,barY,fw,BAR_H,5);else ctx.rect(PAD+22,barY,fw,BAR_H);ctx.fill();
+      ctx.fillStyle='#E8DFD0';ctx.beginPath();if(ctx.roundRect)ctx.roundRect(PAD+22,barY,BAR_W,BAR_H,5);else ctx.rect(PAD+22,barY,BAR_W,BAR_H);ctx.fill();
+      // طول نوار رنگی دقیقاً بر اساس سهم حوزه از ۲۴ ساعت است: ۵۰٪ نصف و ۱۰۰٪ کامل.
+      const fw=Math.max(0,Math.min(BAR_W,BAR_W*(r.pct/100)));
+      if(fw>0){ctx.fillStyle=r.color;ctx.beginPath();if(ctx.roundRect)ctx.roundRect(PAD+22,barY,fw,BAR_H,Math.min(5,fw/2));else ctx.rect(PAD+22,barY,fw,BAR_H);ctx.fill();}
       ctx.fillStyle='#9A7A5A';ctx.font='12px Tahoma';ctx.textAlign='left';ctx.fillText(r.pct+'%',PAD+22+BAR_W+8,barY+9);
     });
   }
@@ -418,6 +501,103 @@ async function shareData(){
     document.body.appendChild(a);a.click();document.body.removeChild(a);URL.revokeObjectURL(url);
     showToast('تصویر ذخیره شد');
   },'image/png');
+}
+
+// ── اشتراک‌گذاری جدول کامل ۹۶ خانه‌ای به‌صورت JPG ───────────────────────
+async function shareFullGrid(){
+  const W=1400,PAD=54,HEADER=150,LEGEND_H=110,FOOTER=70;
+  const hourW=120,cellW=(W-PAD*2-hourW)/4,rowH=58;
+  const gridTop=HEADER+LEGEND_H;
+  const H=gridTop+rowH*25+FOOTER;
+  const cv=document.createElement('canvas');cv.width=W;cv.height=H;
+  const ctx=cv.getContext('2d');
+  ctx.fillStyle='#F5EFE6';ctx.fillRect(0,0,W,H);
+  ctx.fillStyle='#3D2510';ctx.fillRect(0,0,W,HEADER-18);
+  ctx.textAlign='center';ctx.textBaseline='middle';
+  ctx.fillStyle='#FAF0E0';ctx.font='bold 42px Tahoma';
+  ctx.fillText('جدول کامل ثبت زمان',W/2,54);
+  ctx.fillStyle='#C4A882';ctx.font='26px Tahoma';
+  ctx.fillText(dateStrToShamsi(state.dateStr),W/2,103);
+
+  // راهنمای حوزه‌ها
+  const legendItems=CATS.filter(c=>state.grid.flat().some(x=>x.catId===c.id));
+  let lx=PAD,ly=HEADER+18;
+  ctx.textAlign='left';ctx.font='bold 19px Tahoma';
+  legendItems.forEach(cat=>{
+    const label=cat.label;
+    const tw=ctx.measureText(label).width+62;
+    if(lx+tw>W-PAD){lx=PAD;ly+=39;}
+    ctx.fillStyle=cat.color;ctx.beginPath();ctx.roundRect(lx,ly-11,24,24,5);ctx.fill();
+    ctx.fillStyle='#3D2510';ctx.fillText(label,lx+34,ly+1);
+    lx+=tw+18;
+  });
+
+  // سرستون‌ها، راست به چپ: ساعت، ۰۰، ۱۵، ۳۰، ۴۵
+  const gridX=PAD;
+  const hourX=W-PAD-hourW;
+  ctx.fillStyle='#3D2510';
+  ctx.fillRect(gridX,gridTop,W-PAD*2,rowH);
+  ctx.strokeStyle='#7A5A3A';ctx.lineWidth=2;
+  ctx.font='bold 22px Tahoma';ctx.textAlign='center';ctx.fillStyle='#FAF0E0';
+  ctx.fillText('ساعت',hourX+hourW/2,gridTop+rowH/2);
+  [0,1,2,3].forEach(q=>{
+    const x=hourX-(q+1)*cellW;
+    ctx.fillText(':'+QLAB[q],x+cellW/2,gridTop+rowH/2);
+  });
+
+  // ردیف‌های ۲۴ ساعت
+  for(let h=0;h<24;h++){
+    const y=gridTop+rowH*(h+1);
+    ctx.fillStyle=h%2===0?'#FAF6F0':'#F2EBE0';
+    ctx.fillRect(gridX,y,W-PAD*2,rowH);
+    ctx.fillStyle='#EEE5D8';ctx.fillRect(hourX,y,hourW,rowH);
+    ctx.fillStyle='#5A3A20';ctx.font='bold 21px Tahoma';ctx.textAlign='center';
+    ctx.fillText(fa(pad(h)),hourX+hourW/2,y+rowH/2);
+
+    for(let q=0;q<4;q++){
+      const cell=state.grid[h][q];
+      const cat=cell.catId?CATS.find(c=>c.id===cell.catId):null;
+      const x=hourX-(q+1)*cellW;
+      if(cat){
+        ctx.save();ctx.globalAlpha=.14;ctx.fillStyle=cat.color;ctx.fillRect(x,y,cellW,rowH);ctx.restore();
+        ctx.fillStyle=cat.color;ctx.fillRect(x+cellW-8,y,8,rowH);
+      }
+      const raw=cell.text || (cat?cat.label:'');
+      let txt=raw;
+      ctx.font='bold 18px Tahoma';
+      const maxW=cellW-28;
+      while(txt.length>2 && ctx.measureText(txt).width>maxW)txt=txt.slice(0,-1);
+      if(txt!==raw)txt+='…';
+      ctx.fillStyle=cat?cat.color:'#B7A58D';ctx.textAlign='center';
+      ctx.fillText(txt||'·',x+cellW/2,y+rowH/2);
+    }
+  }
+
+  // خطوط جدول
+  ctx.strokeStyle='#C9B9A6';ctx.lineWidth=2;
+  ctx.strokeRect(gridX,gridTop,W-PAD*2,rowH*25);
+  for(let r=1;r<25;r++){
+    const y=gridTop+r*rowH;ctx.beginPath();ctx.moveTo(gridX,y);ctx.lineTo(W-PAD,y);ctx.stroke();
+  }
+  ctx.beginPath();ctx.moveTo(hourX,gridTop);ctx.lineTo(hourX,gridTop+rowH*25);ctx.stroke();
+  for(let q=1;q<4;q++){
+    const x=hourX-q*cellW;ctx.beginPath();ctx.moveTo(x,gridTop);ctx.lineTo(x,gridTop+rowH*25);ctx.stroke();
+  }
+
+  ctx.fillStyle='#9A7A5A';ctx.font='18px Tahoma';ctx.textAlign='center';
+  ctx.fillText('هر خانه = ۱۵ دقیقه  •  ثبت زمان — گروه درخشیدن و دریافت کردن بوشهر',W/2,H-30);
+
+  const blob=await new Promise(resolve=>cv.toBlob(resolve,'image/jpeg',.94));
+  if(!blob){showToast('خطا در ساخت جدول');return;}
+  const file=new File([blob],`timesheet-grid-${state.dateStr}.jpg`,{type:'image/jpeg'});
+  if(navigator.share&&navigator.canShare&&navigator.canShare({files:[file]})){
+    try{await navigator.share({files:[file],title:'جدول کامل ثبت زمان'});return;}
+    catch(e){if(e.name==='AbortError')return;}
+  }
+  const url=URL.createObjectURL(blob);const a=document.createElement('a');
+  a.href=url;a.download=file.name;document.body.appendChild(a);a.click();a.remove();
+  setTimeout(()=>URL.revokeObjectURL(url),1000);
+  showToast('جدول JPG ذخیره شد');
 }
 
 // ── اشتراک‌گذاری آمار ────────────────────────────────────────────────────
@@ -482,9 +662,9 @@ async function shareStats(){
     ctx.fillStyle='#2A1A08';ctx.font='bold 13px Tahoma';ctx.textAlign='right';ctx.fillText(cat.label,W-PAD-16,y+11);
     ctx.fillStyle=cat.color;ctx.font='bold 12px Tahoma';ctx.textAlign='left';ctx.fillText((hh?hh+'h ':'')+mm+'m',PAD+18,y+11);
     const barY=y+16;
-    ctx.fillStyle='#E8DFD0';if(ctx.roundRect)ctx.roundRect(PAD+18,barY,BAR_W,8,4);else ctx.rect(PAD+18,barY,BAR_W,8);ctx.fill();
-    const fw=Math.max(BAR_W*(pct/100),4);
-    ctx.fillStyle=cat.color;if(ctx.roundRect)ctx.roundRect(PAD+18,barY,fw,8,4);else ctx.rect(PAD+18,barY,fw,8);ctx.fill();
+    ctx.fillStyle='#E8DFD0';ctx.beginPath();if(ctx.roundRect)ctx.roundRect(PAD+18,barY,BAR_W,8,4);else ctx.rect(PAD+18,barY,BAR_W,8);ctx.fill();
+    const fw=Math.max(0,Math.min(BAR_W,BAR_W*(pct/100)));
+    if(fw>0){ctx.fillStyle=cat.color;ctx.beginPath();if(ctx.roundRect)ctx.roundRect(PAD+18,barY,fw,8,Math.min(4,fw/2));else ctx.rect(PAD+18,barY,fw,8);ctx.fill();}
     ctx.fillStyle='#9A7A5A';ctx.font='11px Tahoma';ctx.textAlign='left';ctx.fillText(pct+'%',PAD+18+BAR_W+8,barY+7);
   });
   if(!sorted.length){
@@ -503,6 +683,133 @@ async function shareStats(){
     document.body.appendChild(a);a.click();document.body.removeChild(a);URL.revokeObjectURL(url);
     showToast('تصویر ذخیره شد');
   },'image/png');
+}
+
+
+// ── پشتیبان‌گیری و بازیابی سوابق ─────────────────────────────────────────
+function collectBackup(){
+  const data={version:3,createdAt:new Date().toISOString(),origin:location.origin,records:{}};
+  try{
+    for(let i=0;i<localStorage.length;i++){
+      const k=localStorage.key(i);
+      if(k==='cats'||k.startsWith('ts:'))data.records[k]=JSON.parse(localStorage.getItem(k));
+    }
+  }catch{}
+  return data;
+}
+function downloadBackup(){
+  const blob=new Blob([JSON.stringify(collectBackup())],{type:'application/json'});
+  const url=URL.createObjectURL(blob),a=document.createElement('a');
+  a.href=url;a.download='timetracker-backup-'+today()+'.json';document.body.appendChild(a);a.click();a.remove();URL.revokeObjectURL(url);
+  showToast('✓ فایل سوابق ذخیره شد');
+}
+function chooseBackupFile(){document.getElementById('backup-file')?.click();}
+async function importBackupFile(file){
+  if(!file)return;
+  try{
+    const parsed=JSON.parse(await file.text());
+    const records=parsed.records||parsed;
+    let count=0;
+    for(const [k,v] of Object.entries(records)){
+      if(k==='cats'||k.startsWith('ts:')){localStorage.setItem(k,JSON.stringify(v));await idbSet(k,v);count++;}
+    }
+    CATS=loadCats();state.selCats=CATS.map(c=>c.id);loadDate(state.dateStr);
+    showToast(count?'✓ سوابق بازیابی شد':'فایل معتبر نیست');
+  }catch{showToast('❌ فایل پشتیبان نامعتبر است');}
+}
+async function restoreFromIndexedDB(){
+  const all=await idbGetAll();let restored=0;
+  for(const [k,v] of Object.entries(all)){
+    if((k==='cats'||k.startsWith('ts:'))&&localStorage.getItem(k)===null){
+      try{localStorage.setItem(k,JSON.stringify(v));restored++;}catch{}
+    }
+  }
+  return restored;
+}
+async function mirrorExistingLocalStorage(){
+  try{
+    for(let i=0;i<localStorage.length;i++){
+      const k=localStorage.key(i);
+      if(k==='cats'||k.startsWith('ts:')){const raw=localStorage.getItem(k);if(raw!==null)await idbSet(k,JSON.parse(raw));}
+    }
+  }catch{}
+}
+async function requestPersistentStorage(){
+  try{if(navigator.storage?.persist)await navigator.storage.persist();}catch{}
+}
+
+// ── پل مهاجرت شورتکات ← PWA از طریق Service Worker ─────────────────────
+let _migrationSyncTimer=null;
+function collectMigrationSnapshot(){
+  const records={};
+  try{
+    for(let i=0;i<localStorage.length;i++){
+      const k=localStorage.key(i);
+      if(k==='cats'||k.startsWith('ts:')){
+        const raw=localStorage.getItem(k);
+        if(raw!==null)records[k]=JSON.parse(raw);
+      }
+    }
+  }catch{}
+  return {version:4,updatedAt:new Date().toISOString(),origin:location.origin,records};
+}
+async function sendSnapshotToServiceWorker(){
+  if(!('serviceWorker' in navigator))return false;
+  try{
+    const reg=await navigator.serviceWorker.ready;
+    const target=navigator.serviceWorker.controller||reg.active||reg.waiting;
+    if(!target)return false;
+    target.postMessage({type:'SAVE_MIGRATION_SNAPSHOT',payload:collectMigrationSnapshot()});
+    return true;
+  }catch{return false;}
+}
+function scheduleMigrationSnapshot(){
+  if(_migrationSyncTimer)clearTimeout(_migrationSyncTimer);
+  _migrationSyncTimer=setTimeout(()=>{_migrationSyncTimer=null;sendSnapshotToServiceWorker();},350);
+}
+function requestSnapshotFromServiceWorker(timeout=1800){
+  return new Promise(async resolve=>{
+    if(!('serviceWorker' in navigator)){resolve(null);return;}
+    let done=false;
+    const finish=v=>{if(done)return;done=true;clearTimeout(timer);resolve(v||null);};
+    const timer=setTimeout(()=>finish(null),timeout);
+    try{
+      const reg=await navigator.serviceWorker.ready;
+      const target=navigator.serviceWorker.controller||reg.active||reg.waiting;
+      if(!target){finish(null);return;}
+      const ch=new MessageChannel();
+      ch.port1.onmessage=e=>finish(e.data?.payload||null);
+      target.postMessage({type:'GET_MIGRATION_SNAPSHOT'},[ch.port2]);
+    }catch{finish(null);}
+  });
+}
+function isEmptyDayGrid(v){
+  try{return Array.isArray(v)&&v.flat().every(c=>!c||((c.catId===null||c.catId===undefined)&&!c.text));}catch{return true;}
+}
+async function mergeMigrationSnapshot(snapshot){
+  const records=snapshot?.records;
+  if(!records||typeof records!=='object')return 0;
+  let changed=0;
+  for(const [k,incoming] of Object.entries(records)){
+    if(k!=='cats'&&!k.startsWith('ts:'))continue;
+    let current=null;
+    try{const raw=localStorage.getItem(k);current=raw===null?null:JSON.parse(raw);}catch{}
+    let shouldWrite=current===null;
+    if(k.startsWith('ts:')&&current!==null){
+      // اگر روز فعلی خالی و نسخه مهاجرتی دارای داده باشد، نسخه دارای سابقه حفظ می‌شود.
+      shouldWrite=isEmptyDayGrid(current)&&!isEmptyDayGrid(incoming);
+    }
+    if(k==='cats'&&Array.isArray(incoming)){
+      const merged=Array.isArray(current)?[...current]:[];
+      incoming.forEach(c=>{if(!merged.some(x=>x.id===c.id))merged.push(c);});
+      if(JSON.stringify(merged)!==JSON.stringify(current)){localStorage.setItem(k,JSON.stringify(merged));await idbSet(k,merged);changed++;}
+      continue;
+    }
+    if(shouldWrite){
+      try{localStorage.setItem(k,JSON.stringify(incoming));await idbSet(k,incoming);changed++;}catch{}
+    }
+  }
+  return changed;
 }
 
 // ── مدیریت حوزه‌ها ────────────────────────────────────────────────────────
@@ -565,6 +872,7 @@ function render(){
   // ── صفحه تایم‌شیت ───────────────────────────────────────────────────
   const sheetHTML=`
   <div class="page">
+    <div class="theme-switch-wrap"><div class="theme-switch" role="group" aria-label="حالت نمایش"><button class="theme-opt${s.theme==='light'?' on':''}" data-theme-set="light">☀️ روز</button><button class="theme-opt${s.theme==='dark'?' on':''}" data-theme-set="dark">🌙 شب</button></div></div>
     <div class="hdr">
       <div class="hdr-grp">گروه درخشیدن و دریافت کردن بوشهر</div>
       <div class="hdr-title">ثبت زمان</div>
@@ -609,7 +917,8 @@ function render(){
     <div class="prog-bar"><div class="prog-fill" style="width:${pct}%"></div></div>
     <div class="btn-row">
       <button class="btn" id="btn-today2" style="flex:1;background:#059669;color:#FAF0E0">📅 امروز</button>
-      <button class="btn btn-share" id="btn-share">📲 اشتراک</button>
+      <button class="btn btn-share" id="btn-share">📊 خلاصه</button>
+      <button class="btn btn-share" id="btn-share-grid" style="background:#B45309">🗓 جدول JPG</button>
       <button class="btn btn-reset" id="btn-reset">🗑</button>
     </div>
     ${(()=>{
@@ -620,8 +929,13 @@ function render(){
       }).filter(Boolean);
       return rows.length?`<div class="sum-box"><div class="sum-title">📊 خلاصه امروز</div>${rows.join('')}</div>`:'';
     })()}
-    <button id="btn-cat-mgr" style="display:block;width:100%;margin-bottom:12px;padding:11px;border-radius:10px;background:#FFF9F2;color:#7C3AED;border:1.5px solid #7C3AED;font-size:13px;font-weight:700;cursor:pointer">⚙️ مدیریت حوزه‌ها (${CATS.length})</button>
-    <div class="footer">Developed by EDALAT NAZARI</div>
+    <button id="btn-cat-mgr" style="display:block;width:100%;margin-bottom:8px;padding:11px;border-radius:10px;background:#FFF9F2;color:#7C3AED;border:1.5px solid #7C3AED;font-size:13px;font-weight:700;cursor:pointer">⚙️ مدیریت حوزه‌ها (${CATS.length})</button>
+    <div style="display:flex;gap:8px;margin-bottom:12px">
+      <button id="btn-backup" style="flex:1;padding:10px;border-radius:10px;background:#FFF9F2;color:#0369A1;border:1.5px solid #0369A1;font-size:12px;font-weight:700;cursor:pointer">⬇️ ذخیره سوابق</button>
+      <button id="btn-restore" style="flex:1;padding:10px;border-radius:10px;background:#FFF9F2;color:#059669;border:1.5px solid #059669;font-size:12px;font-weight:700;cursor:pointer">⬆️ بازیابی سوابق</button>
+      <input id="backup-file" type="file" accept="application/json,.json" hidden/>
+    </div>
+    <div class="footer">ایجاد و توسعه‌دهنده:<span class="footer-name">عدالت نظری</span></div>
   </div>`;
 
   // ── صفحه آمار ───────────────────────────────────────────────────────
@@ -632,6 +946,7 @@ function render(){
 
   const statsHTML=`
   <div class="page">
+    <div class="theme-switch-wrap"><div class="theme-switch" role="group" aria-label="حالت نمایش"><button class="theme-opt${s.theme==='light'?' on':''}" data-theme-set="light">☀️ روز</button><button class="theme-opt${s.theme==='dark'?' on':''}" data-theme-set="dark">🌙 شب</button></div></div>
     <div class="hdr">
       <div class="hdr-grp">گروه درخشیدن و دریافت کردن بوشهر</div>
       <div class="hdr-title">📊 آمار و نمودار</div>
@@ -661,7 +976,7 @@ function render(){
     })()}
     <div class="btn-row"><button class="btn btn-share" id="btn-share-stats">📲 اشتراک آمار</button></div>
     <button id="btn-cat-mgr-stats" style="display:block;width:100%;margin-bottom:12px;padding:11px;border-radius:10px;background:#FFF9F2;color:#7C3AED;border:1.5px solid #7C3AED;font-size:13px;font-weight:700;cursor:pointer">⚙️ مدیریت حوزه‌ها (${CATS.length})</button>
-    <div class="footer">Developed by EDALAT NAZARI</div>
+    <div class="footer">ایجاد و توسعه‌دهنده:<span class="footer-name">عدالت نظری</span></div>
   </div>`;
 
   // ── modal ────────────────────────────────────────────────────────────
@@ -725,20 +1040,24 @@ function render(){
     </div>
   </div>`:'';
 
-  // ── ios install ──────────────────────────────────────────────────────
-  const iosHTML=s.showInstall?`
-  <div class="conf-ov" id="ios-ov">
-    <div style="background:#FFF9F2;border-radius:16px;padding:20px;max-width:320px;width:100%;text-align:right;box-shadow:0 8px 40px rgba(0,0,0,.3)">
-      <div class="conf-title" style="text-align:center">📲 نصب اپ</div>
-      <div style="font-size:13px;color:#3D2510;line-height:2;margin-bottom:16px">
-        <b>آیفون (Safari):</b><br/>
-        ۱. دکمه Share رو بزن<br/>
-        ۲. Add to Home Screen رو انتخاب کن<br/><br/>
-        <b>اندروید (Chrome):</b><br/>
-        ۱. منوی ⋮ رو باز کن<br/>
-        ۲. Add to Home screen رو بزن
-      </div>
-      <button class="conf-yes" id="ios-ok" style="width:100%">فهمیدم ✓</button>
+  // ── انتخاب نوع نصب ──────────────────────────────────────────────────
+  const isIOS=/iphone|ipad|ipod/i.test(navigator.userAgent);
+  const isAndroid=/android/i.test(navigator.userAgent);
+  const appInstallAvailable=!!s.installPrompt;
+  const installHTML=s.showInstall?`
+  <div class="conf-ov" id="install-ov">
+    <div style="background:#FFF9F2;border-radius:16px;padding:20px;max-width:340px;width:100%;text-align:right;box-shadow:0 8px 40px rgba(0,0,0,.3)">
+      <div class="conf-title" style="text-align:center">📲 روش نصب را انتخاب کنید</div>
+      ${s.isStandalone?`
+        <div style="font-size:13px;color:#059669;line-height:1.9;text-align:center;margin-bottom:14px;font-weight:700">✓ برنامه هم‌اکنون به‌صورت اپلیکیشن نصب شده است.</div>
+      `:`
+        <button class="mbtn-ok" id="install-app-btn" style="width:100%;margin-bottom:9px;${appInstallAvailable?'':'opacity:.75'}">📱 نصب به‌صورت اپلیکیشن</button>
+        <div style="font-size:11px;color:#7A5A3A;line-height:1.7;margin:-3px 4px 12px">در صورت پشتیبانی مرورگر، برنامه در میان اپلیکیشن‌ها و با پنجره مستقل اجرا می‌شود.</div>
+        <button class="mbtn-cancel" id="install-shortcut-btn" style="width:100%;margin-bottom:9px">🔗 ساخت میانبر با آیکون</button>
+        <div style="font-size:11px;color:#7A5A3A;line-height:1.7;margin:-3px 4px 12px">فقط یک آیکون روی صفحه اصلی می‌سازد و ممکن است داخل مرورگر باز شود.</div>
+      `}
+      ${s.installHelp?`<div style="background:#F0EBE3;border-radius:10px;padding:11px 12px;font-size:12px;color:#3D2510;line-height:2;margin-bottom:12px">${s.installHelp}</div>`:''}
+      <button class="conf-no" id="install-close-btn" style="width:100%">بستن</button>
     </div>
   </div>`:'';
 
@@ -753,7 +1072,7 @@ function render(){
       <button class="${s.tab==='stats'?'on':''}" id="nav-stats"><span>📊</span>آمار</button>
       <button id="nav-install"><span>📲</span>نصب</button>
     </nav>
-    ${modalHTML}${confirmHTML}${catMgrHTML}${iosHTML}${toastHTML}
+    ${modalHTML}${confirmHTML}${catMgrHTML}${installHTML}${toastHTML}
   `;
 
   // بازگردانی scroll
@@ -761,14 +1080,14 @@ function render(){
   if(gb)gb.scrollTop=_savedScroll;
 
   // ── events nav ───────────────────────────────────────────────────────
+  document.querySelectorAll('[data-theme-set]').forEach(el=>el.addEventListener('click',()=>{
+    const theme=el.dataset.themeSet;
+    applyTheme(theme);
+    setState({theme},{skipScroll:true});
+  }));
   document.getElementById('nav-sheet')?.addEventListener('click',()=>setState({tab:'sheet'},{skipScroll:true}));
   document.getElementById('nav-stats')?.addEventListener('click',()=>setState({tab:'stats'},{skipScroll:true}));
-  document.getElementById('nav-install')?.addEventListener('click',()=>{
-    if(state.installPrompt){
-      state.installPrompt.prompt();
-      state.installPrompt.userChoice.then(r=>{if(r.outcome==='accepted')setState({installPrompt:null});});
-    } else setState({showInstall:true});
-  });
+  document.getElementById('nav-install')?.addEventListener('click',()=>setState({showInstall:true,installHelp:''}));
 
   // ── events sheet ─────────────────────────────────────────────────────
   if(s.tab==='sheet'){
@@ -777,8 +1096,12 @@ function render(){
     document.getElementById('btn-today')?.addEventListener('click',()=>loadDate(today()));
     document.getElementById('btn-today2')?.addEventListener('click',()=>loadDate(today()));
     document.getElementById('btn-share')?.addEventListener('click',shareData);
+    document.getElementById('btn-share-grid')?.addEventListener('click',shareFullGrid);
     document.getElementById('btn-reset')?.addEventListener('click',()=>setState({confirm:true}));
     document.getElementById('btn-cat-mgr')?.addEventListener('click',()=>setState({catMgr:true}));
+    document.getElementById('btn-backup')?.addEventListener('click',downloadBackup);
+    document.getElementById('btn-restore')?.addEventListener('click',chooseBackupFile);
+    document.getElementById('backup-file')?.addEventListener('change',e=>{importBackupFile(e.target.files?.[0]);e.target.value='';});
     document.querySelectorAll('.cell').forEach(el=>{
       let pressStartX=0,pressStartY=0,pressPointerId=null;
       const cancelPress=()=>{
@@ -801,24 +1124,31 @@ function render(){
       };
       const startPress=e=>{
         if(e.pointerType==='mouse' && e.button!==0)return;
+        if(e.cancelable)e.preventDefault();
         cancelPress();
         _longPressTriggered=false;
         pressStartX=e.clientX;
         pressStartY=e.clientY;
         pressPointerId=e.pointerId;
         const h=+el.dataset.h,q=+el.dataset.q;
-        _pressTimer=setTimeout(()=>{_pressTimer=null;toggleCopy(h,q);},2000);
+        _pressTimer=setTimeout(()=>{
+          _pressTimer=null;
+          try{el.setPointerCapture?.(e.pointerId);}catch{}
+          toggleCopy(h,q);
+        },2000);
       };
       const movePress=e=>{
         if(pressPointerId!==e.pointerId||!_pressTimer)return;
         const dx=e.clientX-pressStartX,dy=e.clientY-pressStartY;
         if(Math.hypot(dx,dy)>24)cancelPress();
       };
-      el.addEventListener('pointerdown',startPress,{passive:true});
-      el.addEventListener('pointermove',movePress,{passive:true});
-      el.addEventListener('pointerup',cancelPress,{passive:true});
-      el.addEventListener('pointercancel',cancelPress,{passive:true});
-      el.addEventListener('contextmenu',e=>e.preventDefault());
+      el.addEventListener('pointerdown',startPress,{passive:false});
+      el.addEventListener('pointermove',movePress,{passive:false});
+      el.addEventListener('pointerup',cancelPress,{passive:false});
+      el.addEventListener('pointercancel',cancelPress,{passive:false});
+      el.addEventListener('contextmenu',e=>e.preventDefault(),{passive:false});
+      el.addEventListener('selectstart',e=>e.preventDefault());
+      el.addEventListener('dragstart',e=>e.preventDefault());
       el.addEventListener('click',e=>{
         if(Date.now()<_suppressClickUntil||_longPressTriggered){
           e.preventDefault();
@@ -909,10 +1239,50 @@ function render(){
     el.addEventListener('click',()=>{const id=+el.dataset.del;if(confirm('حذف شود؟'))delCat(id);});
   });
 
-  // ── events ios ───────────────────────────────────────────────────────
-  document.getElementById('ios-ov')?.addEventListener('click',e=>{if(e.target.id==='ios-ov')setState({showInstall:false});});
-  document.getElementById('ios-ok')?.addEventListener('click',()=>setState({showInstall:false}));
+  // ── events install ───────────────────────────────────────────────────
+  document.getElementById('install-ov')?.addEventListener('click',e=>{if(e.target.id==='install-ov')setState({showInstall:false,installHelp:''});});
+  document.getElementById('install-close-btn')?.addEventListener('click',()=>setState({showInstall:false,installHelp:''}));
+  document.getElementById('install-app-btn')?.addEventListener('click',async()=>{
+    if(state.isStandalone){showToast('برنامه نصب شده است');return;}
+    if(state.installPrompt){
+      const promptEvent=state.installPrompt;
+      state.installPrompt=null;
+      promptEvent.prompt();
+      const result=await promptEvent.userChoice;
+      if(result.outcome==='accepted')setState({showInstall:false,installHelp:''});
+      else setState({installHelp:'نصب انجام نشد. می‌توانید دوباره از گزینه نصب استفاده کنید یا میانبر بسازید.'});
+      return;
+    }
+    const help=isIOS
+      ?'در آیفون نصب PWA از مسیر Safari انجام می‌شود: دکمه Share را بزنید، سپس Add to Home Screen را انتخاب کنید و گزینه Open as Web App را روشن نگه دارید.'
+      :isAndroid
+        ?'مرورگر فعلی درخواست نصب اپلیکیشن را ارائه نکرده است. صفحه را با Chrome باز کنید، منوی سه‌نقطه را بزنید و گزینه Install app یا نصب برنامه را انتخاب کنید. اگر فقط Add to Home screen دیده می‌شود، مرورگر این سایت را فعلاً به‌صورت میانبر نصب می‌کند.'
+        :'مرورگر فعلی نصب مستقیم PWA را ارائه نکرده است. از منوی مرورگر گزینه Install app را بررسی کنید یا با مرورگر Chrome/Edge باز کنید.';
+    setState({installHelp:help});
+  });
+  document.getElementById('install-shortcut-btn')?.addEventListener('click',()=>{
+    const help=isIOS
+      ?'در Safari دکمه Share را بزنید و Add to Home Screen را انتخاب کنید. در بعضی نسخه‌های iOS این روش همان نصب وب‌اپ است و گزینه جداگانه‌ای برای میانبر ساده وجود ندارد.'
+      :isAndroid
+        ?'منوی سه‌نقطه مرورگر را باز کنید و Add to Home screen یا افزودن به صفحه اصلی را بزنید. اگر مرورگر گزینه Install app نشان داد و فقط میانبر می‌خواهید، از مرورگری استفاده کنید که گزینه Create shortcut دارد.'
+        :'از منوی مرورگر گزینه Create shortcut یا Add to Home screen را انتخاب کنید.';
+    setState({installHelp:help});
+  });
 }
+
+
+// جلوگیری از انتخاب متن و منوی لمس طولانی روی خانه‌ها در iOS و Android
+['selectstart','dragstart'].forEach(evt=>{
+  document.addEventListener(evt,e=>{
+    if(e.target.closest?.('.cell'))e.preventDefault();
+  },{passive:false});
+});
+document.addEventListener('touchstart',e=>{
+  if(e.target.closest?.('.cell') && e.touches.length===1){
+    // جلوگیری از callout سافاری؛ اسکرول عمودی با touch-action: pan-y حفظ می‌شود.
+    if(e.cancelable)e.preventDefault();
+  }
+},{passive:false});
 
 // ── مهاجرت امن داده‌ها ───────────────────────────────────────────────────
 (function safeUpgrade(){
@@ -924,7 +1294,7 @@ function render(){
       localStorage.setItem('timetracker:backup-v1',JSON.stringify(backup));
       localStorage.setItem('timetracker:backup-created',new Date().toISOString());
     }
-    localStorage.setItem(versionKey,'2');
+    localStorage.setItem(versionKey,'4');
   }catch(e){console.warn('Backup skipped',e);}
 })();
 
@@ -932,13 +1302,31 @@ function render(){
 window.addEventListener('offline',()=>setState({offline:true}));
 window.addEventListener('online',()=>setState({offline:false}));
 window.addEventListener('beforeinstallprompt',e=>{
+  // درخواست خودکار مرورگر مهار می‌شود تا فقط با انتخاب کاربر نمایش داده شود.
   e.preventDefault();
   state.installPrompt=e;
-  setTimeout(()=>{
-    if(state.installPrompt&&!state.isStandalone)showInstallBanner();
-  },3000);
+  sendSnapshotToServiceWorker();
 });
-loadDate(today());
+window.addEventListener('appinstalled',()=>{
+  state.installPrompt=null;
+  state.isStandalone=true;
+  sendSnapshotToServiceWorker();
+  setState({showInstall:false,installHelp:''});
+  showToast('✓ اپلیکیشن نصب شد');
+});
+(async function initApp(){
+  await requestPersistentStorage();
+  const restored=await restoreFromIndexedDB();
+  const swSnapshot=await requestSnapshotFromServiceWorker();
+  const migrated=await mergeMigrationSnapshot(swSnapshot);
+  await mirrorExistingLocalStorage();
+  await sendSnapshotToServiceWorker();
+  CATS=loadCats();
+  state.selCats=CATS.map(c=>c.id);
+  loadDate(today());
+  if(migrated)showToast('✓ سوابق شورتکات به اپ منتقل شد');
+  else if(restored)showToast('✓ سوابق قبلی بازیابی شد');
+})();
 </script>
 </body>
 </html>
